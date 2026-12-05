@@ -1,0 +1,22 @@
+[package]
+name = "rejoin-rs"
+version = "2.7.0"
+edition = "2021"
+description = "GARNT TOOL REJOIN - Roblox auto-rejoin for UG Phone + Termux (Rust port of rejoin.py)"
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order"] }
+ureq = { version = "2", features = ["json"] }
+regex = "1"
+libc = "0.2"
+chrono = "0.4"
+uuid = { version = "1", features = ["v4"] }
+rusqlite = { version = "0.31", features = ["bundled"] }
+unicode-width = "0.1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "unwind"
