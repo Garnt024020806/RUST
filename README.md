@@ -3,6 +3,8 @@
 เครื่องมือรีจอย Roblox อัตโนมัติสำหรับ UG Phone + Termux (เขียนใหม่ด้วย Rust จาก rejoin.py v2.7)
 ใช้กับบัญชีและเครื่องของตัวเองเท่านั้น
 
+## ลิ้งโหลด termux , อื่น https://gofile.io/d/YMZxUQMm
+
 ## ติดตั้ง
 
 ใน Termux รันทีละบรรทัด
