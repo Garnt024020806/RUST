@@ -25,10 +25,8 @@ const MENU: [(&str, &str); 17] = [
     ("12", "เทสเครื่อง Cloud Phone (CPU / RAM / GPU)"), ("13", "สำรอง/กู้ค่า + ดู log + แจ้งเตือนผิดปกติ"), ("14", "ฟีเจอร์เสริม (บอท Telegram / ตรวจแบน / สลับบัญชี)"),
     ("15", "ภาษา / Language"), ("16", "ตรวจระบบ (สิทธิ์ / รูท / ลิงก์ / พอร์ต / autoexec / เน็ต)"), ("0", "ออก"),
 ];
-const MENU_GROUPS: [(&str, &[&str]); 6] = [
-    ("เริ่มใช้งาน", &["1", "2", "10", "9"]), ("ตั้งค่า", &["3", "4", "6", "5"]), ("บัญชี Roblox", &["8"]),
-    ("แจ้งเตือน / ควบคุมระยะไกล", &["7", "14"]), ("เครื่องมือ / ระบบ", &["13", "12", "16", "11"]), ("อื่น ๆ", &["15", "0"]),
-];
+// Display order (flat list, no categories). Numbers shown = position in this list; "0" = exit.
+const MENU_ORDER: [&str; 17] = ["1", "2", "10", "9", "3", "4", "6", "5", "8", "7", "14", "13", "12", "16", "11", "15", "0"];
 
 /// Make sure Java exists (Termux only); never fatal.
 fn ensure_java() -> bool {
@@ -60,14 +58,11 @@ fn run(cfg: &Cfg, hook: &Arc<Hook>) -> R<()> {
         let labels: std::collections::HashMap<&str, &str> = MENU.iter().cloned().collect();
         let mut num: std::collections::HashMap<&str, String> = Default::default();
         let mut n = 0;
-        for (_, ks) in MENU_GROUPS.iter() { for k in ks.iter() { if *k != "0" { n += 1; num.insert(k, n.to_string()); } } }
+        for k in MENU_ORDER.iter() { if *k != "0" { n += 1; num.insert(k, n.to_string()); } }
         num.insert("0", "0".into());
-        for (title, keys) in MENU_GROUPS.iter() {
-            print_lines(&[paint(&format!("  ── {} ──", tr(title)), "bold magenta")]);
-            for k in keys.iter() {
-                let label = if *k == "15" { language_label() } else { tr(labels[k]) };
-                print_lines(&[format!("{}{}", paint(&format!("    [{}] ", num[k]), "bold cyan"), paint(&label, if *k != "0" { "bold" } else { "red" }))]);
-            }
+        for k in MENU_ORDER.iter() {
+            let label = if *k == "15" { language_label() } else { tr(labels[k]) };
+            print_lines(&[format!("{}{}", paint(&format!("  [{}] ", num[k]), "bold cyan"), paint(&label, if *k != "0" { "bold" } else { "red" }))]);
         }
         print_lines(&[String::new()]);
         let c = ask("เลือกเมนู:")?;
